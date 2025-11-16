@@ -1,0 +1,28 @@
+using Microsoft.VisualStudio.TestTools.UnitTesting; // Підключаємо бібліотеку для юніт-тестування (MSTest)
+using Lab_1; // Підключаємо простір імен основної програми
+
+namespace Lab_1Tests
+{
+    [TestClass]
+    public class ProgramTests
+    {
+        [TestMethod]
+        public void TestCalculateHypotenuseAndPerimeter()
+        {
+            // --- Вхідні дані ---5  
+            double a = 3; // Перший катет
+            double b = 4; // Другий катет
+
+            // --- Очікуваний результат ---
+            double expectedC = 5;   // Очікувана гіпотенуза
+            double expectedP = 12;  // Очікуваний периметр
+
+            // --- Виклик тестованого методу ---
+            (double actualC, double actualP) = Program.CalculateHypotenuseAndPerimeter(a, b);
+
+            // --- Перевірка ---
+            Assert.AreEqual(expectedC, actualC, 0.001, "Гіпотенуза обчислена неправильно.");
+            Assert.AreEqual(expectedP, actualP, 0.001, "Периметр обчислений неправильно.");
+        }
+    }
+}
